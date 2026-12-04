@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="440" viewBox="0 0 1200 440" role="img" aria-labelledby="t d">
+<title id="t">Training versus inference</title><desc id="d">Training adjusts model parameters from data; inference uses fixed learned parameters to produce outputs.</desc>
+<rect width="1200" height="440" rx="24" fill="#f8fafc"/>
+<text x="600" y="50" text-anchor="middle" font-family="Arial" font-size="28" font-weight="700" fill="#0f172a">Training در برابر Inference</text>
+<rect x="65" y="95" width="510" height="275" rx="20" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+<text x="320" y="139" text-anchor="middle" font-family="Arial" font-size="25" font-weight="700" fill="#1e3a8a">Training</text>
+<g font-family="Arial" font-size="18" text-anchor="middle" fill="#1e293b">
+<rect x="110" y="174" width="150" height="60" rx="10" fill="#dbeafe"/><text x="185" y="210">دادهٔ آموزشی</text>
+<rect x="375" y="174" width="150" height="60" rx="10" fill="#dbeafe"/><text x="450" y="210">مدل</text>
+<path d="M265 204 H365" stroke="#64748b" stroke-width="3"/>
+<rect x="180" y="275" width="280" height="62" rx="10" fill="#bfdbfe"/><text x="320" y="313" font-weight="700">به‌روزرسانی Parameters</text>
+<path d="M450 238 V263 H460" stroke="#64748b" stroke-width="3"/>
+</g>
+<rect x="625" y="95" width="510" height="275" rx="20" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+<text x="880" y="139" text-anchor="middle" font-family="Arial" font-size="25" font-weight="700" fill="#14532d">Inference</text>
+<g font-family="Arial" font-size="18" text-anchor="middle" fill="#1e293b">
+<rect x="670" y="174" width="150" height="60" rx="10" fill="#dcfce7"/><text x="745" y="210">ورودی جدید</text>
+<rect x="940" y="174" width="150" height="60" rx="10" fill="#dcfce7"/><text x="1015" y="210">مدل آموزش‌دیده</text>
+<path d="M825 204 H930" stroke="#64748b" stroke-width="3"/>
+<rect x="760" y="275" width="240" height="62" rx="10" fill="#bbf7d0"/><text x="880" y="313" font-weight="700">تولید خروجی</text>
+<path d="M1015 238 V263 H1000" stroke="#64748b" stroke-width="3"/>
+</g>
+<text x="600" y="412" text-anchor="middle" font-family="Arial" font-size="17" fill="#475569">در Inference معمول API، Parameters معمولاً ثابت می‌مانند.</text>
+</svg>
