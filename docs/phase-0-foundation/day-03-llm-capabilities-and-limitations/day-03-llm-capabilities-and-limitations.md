@@ -15,7 +15,7 @@ prerequisites:
   - "Day 02 - Understanding Large Language Models"
 ---
 
-# Day 03 — LLM Capabilities and Limitations
+# ‏Day 03 — LLM Capabilities and Limitations
 
 ## 1. اطلاعات درس و اهداف یادگیری
 
@@ -28,7 +28,7 @@ prerequisites:
 
 1. توضیح بدهی LLM چگونه با پیش‌بینی Token بعدی متن تولید می‌کند.
 2. اثر Temperature را بر تنوع خروجی توضیح بدهی و محدودیت آن را بشناسی.
-3. Hallucination را تشخیص بدهی و برای کاهش ریسک آن کنترل طراحی کنی.
+3. ‏Hallucination را تشخیص بدهی و برای کاهش ریسک آن کنترل طراحی کنی.
 4. تفاوت تولید JSON متنی با Structured Output مقید به Schema را بفهمی.
 5. محدودیت Context Window و اثر آن بر طراحی درخواست را تحلیل کنی.
 6. دانش پارامتری مدل را از دانش خارجی و به‌روز تفکیک کنی.
@@ -46,7 +46,7 @@ prerequisites:
 
 ## 3. مفاهیم و معماری
 
-### 3.1 Next Token Prediction
+### ‏3.1 Next Token Prediction
 
 در مدل‌های زبانی Autoregressive، تولید متن معمولاً به‌صورت تکراری انجام می‌شود: مدل با توجه به Tokenهای قبلی، توزیعی از احتمال Token بعدی را محاسبه می‌کند؛ یک Token انتخاب می‌شود، به دنباله اضافه می‌شود و این چرخه تا رسیدن به شرط توقف ادامه پیدا می‌کند.
 
@@ -66,14 +66,14 @@ flowchart LR
 
 **مثال شهودی:** اگر Prompt با «پایتخت فرانسه» شروع شود، مدل به‌دلیل الگوهای آموخته‌شده احتمال بالایی برای Tokenهای مرتبط با «پاریس» در نظر می‌گیرد. این مثال به معنی جست‌وجوی زنده در یک منبع رسمی نیست.
 
-### 3.2 Temperature و Sampling
+### ‏3.2 Temperature و Sampling
 
 پس از محاسبه امتیازها/احتمال Tokenهای بعدی، روش انتخاب Token روی تنوع خروجی اثر می‌گذارد. Temperature یکی از پارامترهای Sampling است:
 
 - مقدار پایین‌تر معمولاً توزیع را متمرکزتر می‌کند و خروجی‌ها را قابل‌پیش‌بینی‌تر می‌سازد.
 - مقدار بالاتر معمولاً احتمال انتخاب گزینه‌های کم‌احتمال‌تر را افزایش می‌دهد و تنوع را بیشتر می‌کند.
-- Temperature کیفیت دانش مدل، صحت منبع یا توانایی استدلال را مستقیماً افزایش نمی‌دهد.
-- Temperature برابر صفر نیز در همه Providerها و شرایط تضمین‌کننده Determinism کامل نیست؛ پیاده‌سازی، زیرساخت و مدل می‌توانند تفاوت ایجاد کنند.
+- ‏Temperature کیفیت دانش مدل، صحت منبع یا توانایی استدلال را مستقیماً افزایش نمی‌دهد.
+- ‏Temperature برابر صفر نیز در همه Providerها و شرایط تضمین‌کننده Determinism کامل نیست؛ پیاده‌سازی، زیرساخت و مدل می‌توانند تفاوت ایجاد کنند.
 
 | نوع کار | نقطه شروع مفهومی | کنترل ضروری |
 |---|---|---|
@@ -84,9 +84,9 @@ flowchart LR
 
 مقادیر دقیق و محدوده مجاز به مدل و Provider بستگی دارد. قبل از استفاده باید مستندات همان مدل بررسی شود؛ از یک مقدار ثابت برای همه مدل‌ها نتیجه‌گیری نکن.
 
-### 3.3 Hallucination
+### ‏3.3 Hallucination
 
-Hallucination زمانی رخ می‌دهد که مدل محتوایی نادرست، ساختگی یا بدون پشتوانه کافی تولید می‌کند؛ گاهی پاسخ از نظر لحن بسیار مطمئن و منسجم است.
+‏Hallucination زمانی رخ می‌دهد که مدل محتوایی نادرست، ساختگی یا بدون پشتوانه کافی تولید می‌کند؛ گاهی پاسخ از نظر لحن بسیار مطمئن و منسجم است.
 
 نمونه‌های متداول در یک سامانه سازمانی:
 
@@ -108,15 +108,15 @@ Hallucination زمانی رخ می‌دهد که مدل محتوایی نادر�
 
 هیچ‌کدام از این روش‌ها به‌تنهایی Hallucination را صفر نمی‌کند.
 
-### 3.4 Structured Output
+### ‏3.4 Structured Output
 
 در حالت عادی، مدل متن تولید می‌کند. اگر از آن بخواهیم «فقط JSON بده»، ممکن است JSON ناقص، دارای فیلد اضافه، نوع داده نادرست یا حتی متن خارج از JSON تحویل دهد.
 
 باید میان سه سطح تفاوت بگذاری:
 
-1. **Prompt instruction:** از مدل می‌خواهیم قالبی را رعایت کند؛ تضمین فنی نیست.
-2. **Structured generation / constrained output:** قابلیت Provider یا Model خروجی را با Schema یا Grammar محدود می‌کند؛ پشتیبانی و محدودیت‌ها وابسته به مدل و API است.
-3. **Application validation:** برنامه خروجی را Parse و از نظر Schema، مقادیر مجاز و قواعد Domain اعتبارسنجی می‌کند.
+1. ‏**Prompt instruction:** از مدل می‌خواهیم قالبی را رعایت کند؛ تضمین فنی نیست.
+2. ‏**Structured generation / constrained output:** قابلیت Provider یا Model خروجی را با Schema یا Grammar محدود می‌کند؛ پشتیبانی و محدودیت‌ها وابسته به مدل و API است.
+3. ‏**Application validation:** برنامه خروجی را Parse و از نظر Schema، مقادیر مجاز و قواعد Domain اعتبارسنجی می‌کند.
 
 حتی Structured Output معتبر از نظر Schema الزاماً از نظر معنایی درست یا مجاز نیست. JSON معتبر با `quantity: -5` ممکن است از دید ساختار قابل قبول باشد اما از نظر Domain رد شود.
 
@@ -168,9 +168,9 @@ public static class TicketOutputParser
 
 در API واقعی، خطای Parse یا Validation باید به‌صورت کنترل‌شده مدیریت شود؛ متن خام مدل را مستقیماً به Database یا عملیات حساس منتقل نکن. همچنین برای ورودی غیرقابل اعتماد، محدودیت اندازه و رفتار در برابر Propertyهای اضافی را متناسب با قرارداد API تنظیم کن.
 
-### 3.5 Context Limitations
+### ‏3.5 Context Limitations
 
-Context Window ظرفیت محدودی برای Tokenهای ورودی و خروجی دارد. در طراحی یک درخواست باید فقط Prompt را نشماری؛ بسته به مدل و API، پیام‌های مکالمه، اسناد بازیابی‌شده، دستورالعمل‌ها، خروجی مورد انتظار و گاهی Tokenهای داخلی مدل‌های Reasoning نیز در بودجه نقش دارند.
+‏Context Window ظرفیت محدودی برای Tokenهای ورودی و خروجی دارد. در طراحی یک درخواست باید فقط Prompt را نشماری؛ بسته به مدل و API، پیام‌های مکالمه، اسناد بازیابی‌شده، دستورالعمل‌ها، خروجی مورد انتظار و گاهی Tokenهای داخلی مدل‌های Reasoning نیز در بودجه نقش دارند.
 
 پیامدهای عملی:
 
@@ -181,11 +181,11 @@ Context Window ظرفیت محدودی برای Tokenهای ورودی و خرو
 
 **الگوی طراحی:** Context را بودجه‌بندی کن؛ پیام‌های غیرضروری را حذف یا خلاصه کن؛ بخش‌های مرتبط را بازیابی کن؛ برای ورودی و خروجی سقف بگذار؛ و وضعیت پاسخ ناقص یا خطای Token limit را مدیریت کن.
 
-### 3.6 Model Knowledge vs External Knowledge
+### ‏3.6 Model Knowledge vs External Knowledge
 
-**Model Knowledge (Parametric Knowledge):** الگوها و اطلاعاتی که طی Training در پارامترهای مدل آموخته شده‌اند. این دانش لزوماً به‌روز نیست و مدل ممکن است نتواند منشأ دقیق یک ادعا را ارائه کند.
+‏**Model Knowledge (Parametric Knowledge):** الگوها و اطلاعاتی که طی Training در پارامترهای مدل آموخته شده‌اند. این دانش لزوماً به‌روز نیست و مدل ممکن است نتواند منشأ دقیق یک ادعا را ارائه کند.
 
-**External Knowledge:** اطلاعاتی که هنگام اجرا از منبع بیرونی به دست برنامه می‌رسد؛ مانند Database، REST API، فایل‌های سازمانی یا Search index.
+‏**External Knowledge:** اطلاعاتی که هنگام اجرا از منبع بیرونی به دست برنامه می‌رسد؛ مانند Database، REST API، فایل‌های سازمانی یا Search index.
 
 | نیاز | اتکا به دانش مدل | استفاده از External Knowledge |
 |---|---|---|
@@ -195,9 +195,9 @@ Context Window ظرفیت محدودی برای Tokenهای ورودی و خرو
 | پاسخ بر اساس نسخه جاری یک قرارداد | پرریسک | بازیابی سند معتبر و ارجاع به آن |
 | تولید پیش‌نویس ایمیل | مناسب | فقط در صورت نیاز به داده واقعی |
 
-External Knowledge نیز خودکار قابل اعتماد نیست: باید منبع، تازگی، دسترسی کاربر، کیفیت Retrieval و ارتباط نتایج با سؤال بررسی شوند. RAG و Tool Calling در درس‌های آینده به‌صورت معماری و پیاده‌سازی بررسی خواهند شد.
+‏External Knowledge نیز خودکار قابل اعتماد نیست: باید منبع، تازگی، دسترسی کاربر، کیفیت Retrieval و ارتباط نتایج با سؤال بررسی شوند. RAG و Tool Calling در درس‌های آینده به‌صورت معماری و پیاده‌سازی بررسی خواهند شد.
 
-### 3.7 Reasoning Limitations
+### ‏3.7 Reasoning Limitations
 
 مدل‌های جدید در بسیاری از مسائل تحلیل و استدلال توانمندند، اما خروجی آن‌ها همچنان ممکن است خطا داشته باشد. به‌ویژه در موارد زیر باید احتیاط کرد:
 
@@ -233,12 +233,12 @@ flowchart TD
 
 مسئولیت‌ها را از هم جدا کن:
 
-- **ASP.NET Core endpoint:** Authentication، Authorization، ورودی و پاسخ HTTP.
-- **Application service:** ساخت Prompt، فراخوانی مدل، مدیریت Timeout و Retry محدود.
-- **LLM:** پیشنهاد Category، Priority و Summary؛ نه تصمیم نهایی غیرقابل بازگشت.
-- **Validator:** کنترل Schema و قواعد مجاز Domain.
-- **Database:** ذخیره نتیجه تأییدشده و اطلاعات ممیزی.
-- **Observability:** ثبت Latency، Token usage، خطاها و نتیجه Validation؛ از ثبت اطلاعات شخصی یا متن حساس بدون سیاست روشن خودداری کن.
+- ‏**ASP.NET Core endpoint:** Authentication، Authorization، ورودی و پاسخ HTTP.
+- ‏**Application service:** ساخت Prompt، فراخوانی مدل، مدیریت Timeout و Retry محدود.
+- ‏**LLM:** پیشنهاد Category، Priority و Summary؛ نه تصمیم نهایی غیرقابل بازگشت.
+- ‏**Validator:** کنترل Schema و قواعد مجاز Domain.
+- ‏**Database:** ذخیره نتیجه تأییدشده و اطلاعات ممیزی.
+- ‏**Observability:** ثبت Latency، Token usage، خطاها و نتیجه Validation؛ از ثبت اطلاعات شخصی یا متن حساس بدون سیاست روشن خودداری کن.
 
 ### نمونه قرارداد خروجی مورد انتظار
 
@@ -272,7 +272,7 @@ flowchart TD
 | پاسخ به سؤال درباره اسناد داخلی | مناسب با Grounding | Retrieval از اسناد مجاز، ارجاع و ارزیابی |
 | تأیید خودکار پرداخت | نامناسب به‌عنوان مرجع نهایی | Rules، Authorization و تأیید انسانی |
 
-## 6. Common Mistakes و Best Practices
+## 6. ‏Common Mistakes و Best Practices
 
 ### اشتباهات رایج
 
@@ -283,9 +283,9 @@ flowchart TD
 - ارسال تمام تاریخچه یا تمام اسناد بدون بودجه‌بندی Context.
 - سپردن محاسبات قطعی یا Authorization به متن تولیدشده مدل.
 - فرض اینکه Structured Output صحت معنایی و Business Rule را تضمین می‌کند.
-- Retry نامحدود در صورت خروجی نامعتبر؛ این کار می‌تواند هزینه و Latency را افزایش دهد.
+- ‏Retry نامحدود در صورت خروجی نامعتبر؛ این کار می‌تواند هزینه و Latency را افزایش دهد.
 
-### Best Practices
+### ‏Best Practices
 
 - از LLM برای زبان و ابهام استفاده کن؛ از کد برای قواعد قطعی و محاسبات.
 - داده پویا را از System of Record بخوان، نه از حافظه مدل.
@@ -299,7 +299,7 @@ flowchart TD
 
 وضعیت همه تمرین‌ها در زمان ایجاد درس `Pending` است. پس از انجام، نتیجه را ارسال کن تا بررسی شود.
 
-### Exercise 1 — Use Case Assessment
+### ‏Exercise 1 — Use Case Assessment
 
 برای هر مورد تعیین کن LLM مناسب است، مناسب با کنترل است یا نامناسب؛ سپس دلیل و کنترل پیشنهادی را بنویس:
 
@@ -309,29 +309,29 @@ flowchart TD
 4. استخراج نام شرکت و شماره فاکتور از متن آزاد.
 5. تصمیم نهایی درباره مسدودسازی حساب بانکی.
 
-### Exercise 2 — Structured Output Validation
+### ‏Exercise 2 — Structured Output Validation
 
 کلاس `TicketClassification` را توسعه بده:
 
 - برای `Category` و `Priority` مقادیر مجاز تعریف کن.
-- `Summary` را از نظر خالی نبودن و طول کنترل کن.
+- ‏`Summary` را از نظر خالی نبودن و طول کنترل کن.
 - برای JSON خراب، فیلد گمشده و مقدار خارج از محدوده تست بنویس.
 - خطاها را به پاسخ مناسب Application تبدیل کن؛ جزئیات داخلی را به Client افشا نکن.
 
-### Exercise 3 — Context Budget Design
+### ‏Exercise 3 — Context Budget Design
 
 برای یک درخواست شامل System Prompt، تاریخچه مکالمه، سه سند بازیابی‌شده و پاسخ مدل، جدولی از Token Budget طراحی کن. مشخص کن اگر Context نزدیک سقف شد چه چیزی حذف، خلاصه یا بازیابی مجدد می‌شود. عدد دقیق را وابسته به Model انتخابی در نظر بگیر و فرضیات را بنویس.
 
-### Exercise 4 — Hallucination Controls
+### ‏Exercise 4 — Hallucination Controls
 
 برای سناریوی پرسش از قراردادهای سازمانی، حداقل پنج کنترل طراحی کن. برای هر کنترل توضیح بده کدام ریسک را کاهش می‌دهد و چه چیزی را تضمین نمی‌کند.
 
-## 8. Knowledge Check
+## 8. ‏Knowledge Check
 
 پاسخ‌ها را با شماره سؤال ارسال کن. این ارزیابی هنوز `Not Attempted` است.
 
 1. چرا Next Token Prediction به‌تنهایی تضمین‌کننده صحت factual پاسخ نیست؟
-2. Temperature چه چیزی را تغییر می‌دهد و چه چیزی را تغییر نمی‌دهد؟
+2. ‏Temperature چه چیزی را تغییر می‌دهد و چه چیزی را تغییر نمی‌دهد؟
 3. سه علت یا موقعیت رایج Hallucination را نام ببر و سه کنترل نرم‌افزاری پیشنهاد کن.
 4. تفاوت Prompt instruction برای JSON، Structured Output و Application Validation چیست؟
 5. چه مواردی می‌توانند Context Window را مصرف کنند؟ چرا Context بزرگ‌تر تضمین‌کننده پاسخ بهتر نیست؟
@@ -341,23 +341,23 @@ flowchart TD
 
 ## 9. خلاصه درس
 
-- LLM معمولاً متن را با پیش‌بینی تکراری Token بعدی تولید می‌کند.
-- Temperature بر Sampling و تنوع اثر می‌گذارد، نه بر حقیقت یا اعتبار منبع.
-- Hallucination یک ریسک واقعی است و باید با Grounding، Validation، Evaluation و کنترل انسانی مهار شود.
-- Structured Output قالب را محدود می‌کند؛ Application باید خروجی را Parse و از نظر Domain اعتبارسنجی کند.
-- Context Window بودجه محدودی دارد و باید مدیریت شود.
+- ‏LLM معمولاً متن را با پیش‌بینی تکراری Token بعدی تولید می‌کند.
+- ‏Temperature بر Sampling و تنوع اثر می‌گذارد، نه بر حقیقت یا اعتبار منبع.
+- ‏Hallucination یک ریسک واقعی است و باید با Grounding، Validation، Evaluation و کنترل انسانی مهار شود.
+- ‏Structured Output قالب را محدود می‌کند؛ Application باید خروجی را Parse و از نظر Domain اعتبارسنجی کند.
+- ‏Context Window بودجه محدودی دارد و باید مدیریت شود.
 - دانش مدل با داده خارجیِ جاری و قابل استناد متفاوت است.
 - برای محاسبات و قواعد قطعی از کد استفاده کن؛ برای تصمیم‌های پرریسک کنترل‌های مستقل داشته باش.
 - معیار انتخاب LLM، تناسب مسئله، قابلیت کنترل خطا، کیفیت، هزینه، Latency و Privacy است.
 
 ## 10. منابع رسمی
 
-1. Microsoft Learn — [How Generative AI and LLMs work (.NET)](https://learn.microsoft.com/en-us/dotnet/ai/conceptual/how-genai-and-llms-work): توضیح نحوه تولید Token بعدی.
-2. Microsoft Learn — [LLM Fundamentals](https://learn.microsoft.com/en-us/agent-framework/journey/llm-fundamentals): مفاهیم Temperature و محدودیت‌های رایج LLM. این منبع در مسیر Agent Framework قرار دارد و صرفاً برای مبانی LLM ارجاع داده شده؛ Semantic Kernel و Agent Framework دو محصول/چارچوب متمایزند.
-3. Microsoft Learn — [Prompt engineering techniques](https://learn.microsoft.com/en-us/azure/ai-services/openai/concepts/prompt-engineering): تنظیم پارامترهای تولید و Grounding.
-4. Microsoft Learn — [Azure OpenAI reasoning models](https://learn.microsoft.com/en-us/azure/ai-foundry/openai/how-to/reasoning): ملاحظات مدل‌های Reasoning و بودجه Context؛ قابلیت‌ها وابسته به مدل و API هستند.
-5. Microsoft Learn — [Transparency Note for Azure OpenAI](https://learn.microsoft.com/en-us/legal/cognitive-services/openai/transparency-note): محدودیت‌ها و ملاحظات ریسک خروجی مدل.
-6. OpenAI — [Structured Outputs](https://platform.openai.com/docs/guides/structured-outputs): مرجع Provider-specific برای مفهوم خروجی مقید به Schema؛ پشتیبانی آن را برای مدل/API انتخابی بررسی کن.
+1. ‏Microsoft Learn — [How Generative AI and LLMs work (.NET)](https://learn.microsoft.com/en-us/dotnet/ai/conceptual/how-genai-and-llms-work): توضیح نحوه تولید Token بعدی.
+2. ‏Microsoft Learn — [LLM Fundamentals](https://learn.microsoft.com/en-us/agent-framework/journey/llm-fundamentals): مفاهیم Temperature و محدودیت‌های رایج LLM. این منبع در مسیر Agent Framework قرار دارد و صرفاً برای مبانی LLM ارجاع داده شده؛ Semantic Kernel و Agent Framework دو محصول/چارچوب متمایزند.
+3. ‏Microsoft Learn — [Prompt engineering techniques](https://learn.microsoft.com/en-us/azure/ai-services/openai/concepts/prompt-engineering): تنظیم پارامترهای تولید و Grounding.
+4. ‏Microsoft Learn — [Azure OpenAI reasoning models](https://learn.microsoft.com/en-us/azure/ai-foundry/openai/how-to/reasoning): ملاحظات مدل‌های Reasoning و بودجه Context؛ قابلیت‌ها وابسته به مدل و API هستند.
+5. ‏Microsoft Learn — [Transparency Note for Azure OpenAI](https://learn.microsoft.com/en-us/legal/cognitive-services/openai/transparency-note): محدودیت‌ها و ملاحظات ریسک خروجی مدل.
+6. ‏OpenAI — [Structured Outputs](https://platform.openai.com/docs/guides/structured-outputs): مرجع Provider-specific برای مفهوم خروجی مقید به Schema؛ پشتیبانی آن را برای مدل/API انتخابی بررسی کن.
 
 ---
 

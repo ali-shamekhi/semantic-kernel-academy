@@ -16,7 +16,7 @@ prerequisites:
 expected_output: "Ability to draw a basic LLM application architecture."
 ---
 
-# Day 04 — Architecture of LLM Applications
+# ‏Day 04 — Architecture of LLM Applications
 
 > **وضعیت درس:** In Progress  
 > **فاز / ماژول:** Phase 0 — Foundation / Module 0.2 — AI Application Architecture  
@@ -38,14 +38,14 @@ expected_output: "Ability to draw a basic LLM application architecture."
 
 ### پیش‌نیاز
 
-- Day 03 — LLM Capabilities and Limitations. دانشجو صریحاً تأیید کرده است که پیش‌نیازهای Day 01 تا Day 03 برای ورود به این درس برآورده‌شده تلقی شوند. این تأیید، وضعیت ثبت‌شدهٔ آن سه درس را به `Completed` تبدیل نمی‌کند.
+- ‏Day 03 — LLM Capabilities and Limitations. دانشجو صریحاً تأیید کرده است که پیش‌نیازهای Day 01 تا Day 03 برای ورود به این درس برآورده‌شده تلقی شوند. این تأیید، وضعیت ثبت‌شدهٔ آن سه درس را به `Completed` تبدیل نمی‌کند.
 - آشنایی عملی با ASP.NET Core، REST API، Dependency Injection و `HttpClient` فرض شده است؛ آموزش مقدماتی این موارد هدف درس نیست.
 
 ### محدوده
 
 این درس دربارهٔ **معماری عمومی LLM Application** است، نه آموزش Kernel، Plugin، Function Calling یا APIهای Semantic Kernel. این موضوع‌ها طبق Curriculum در درس‌های بعدی بررسی می‌شوند.
 
-### Baseline و Packageها
+### ‏Baseline و Packageها
 
 | مورد | مقدار / وضعیت |
 |---|---|
@@ -90,34 +90,34 @@ flowchart LR
 | Model Provider | ارائهٔ Endpoint، احراز هویت، محدودیت‌ها و دسترسی به مدل | شناخت قوانین اختصاصی برنامهٔ ما، مگر آنکه صریحاً در درخواست فرستاده شوند |
 | LLM Model | پردازش ورودی و تولید خروجی احتمالی | تضمین صحت واقعی، دسترسی به دادهٔ داخلی یا اجرای مجاز عملیات تجاری |
 
-## 4. Model، Provider، API و AI SDK
+## 4. ‏Model، Provider، API و AI SDK
 
-### 4.1 Model
+### ‏4.1 Model
 
-**Model** همان مدل آموزش‌دیده‌ای است که در زمان Inference ورودی را پردازش و خروجی تولید می‌کند. Model را با محصول یا Endpoint ارائه‌دهنده اشتباه نگیر.
+‏**Model** همان مدل آموزش‌دیده‌ای است که در زمان Inference ورودی را پردازش و خروجی تولید می‌کند. Model را با محصول یا Endpoint ارائه‌دهنده اشتباه نگیر.
 
-### 4.2 Model Provider
+### ‏4.2 Model Provider
 
-**Model Provider** سازمان یا سرویسی است که دسترسی عملیاتی به یک یا چند مدل را از طریق Endpoint، Authentication، Quota، Billing و قراردادهای API فراهم می‌کند. یک مدل ممکن است از طریق بیش از یک سرویس یا زیرساخت در دسترس باشد؛ بنابراین نام Model و نام Provider دو مفهوم جدا هستند.
+‏**Model Provider** سازمان یا سرویسی است که دسترسی عملیاتی به یک یا چند مدل را از طریق Endpoint، Authentication، Quota، Billing و قراردادهای API فراهم می‌کند. یک مدل ممکن است از طریق بیش از یک سرویس یا زیرساخت در دسترس باشد؛ بنابراین نام Model و نام Provider دو مفهوم جدا هستند.
 
-### 4.3 API Integration
+### ‏4.3 API Integration
 
-**API Integration** یعنی برنامه با یک قرارداد شبکه‌ای مشخص با Provider ارتباط برقرار کند. در یک HTTP API معمولاً این موارد مهم‌اند:
+‏**API Integration** یعنی برنامه با یک قرارداد شبکه‌ای مشخص با Provider ارتباط برقرار کند. در یک HTTP API معمولاً این موارد مهم‌اند:
 
-- Base URL و Endpoint
-- HTTP Method و Headerها
-- Authentication، معمولاً با API Key یا سازوکار دیگری که Provider تعیین کرده است
-- Request schema و Response schema
-- Status codeها و Error body
-- Timeout، محدودیت نرخ و محدودیت اندازهٔ ورودی
+- ‏Base URL و Endpoint
+- ‏HTTP Method و Headerها
+- ‏Authentication، معمولاً با API Key یا سازوکار دیگری که Provider تعیین کرده است
+- ‏Request schema و Response schema
+- ‏Status codeها و Error body
+- ‏Timeout، محدودیت نرخ و محدودیت اندازهٔ ورودی
 
 قرارداد دقیق بین Providerها یکسان نیست. حتی اگر دو Provider ساختار OpenAI-compatible داشته باشند، جزئیات قابلیت‌ها، نام مدل‌ها، محدودیت‌ها، خطاها و رفتارهای اختیاری ممکن است تفاوت کند.
 
-### 4.4 AI SDK
+### ‏4.4 AI SDK
 
-**AI SDK** یک کتابخانهٔ برنامه‌نویسی است که جزئیات تکراری ارتباط با سرویس AI را در اختیار برنامه‌نویس قرار می‌دهد؛ مانند ساخت Request، تبدیل Response، abstraction برای سرویس‌ها و گاهی مدیریت Streaming یا Tool Calls.
+‏**AI SDK** یک کتابخانهٔ برنامه‌نویسی است که جزئیات تکراری ارتباط با سرویس AI را در اختیار برنامه‌نویس قرار می‌دهد؛ مانند ساخت Request، تبدیل Response، abstraction برای سرویس‌ها و گاهی مدیریت Streaming یا Tool Calls.
 
-SDK معمولاً روی API شبکه‌ای Provider قرار می‌گیرد:
+‏SDK معمولاً روی API شبکه‌ای Provider قرار می‌گیرد:
 
 ```text
 Your Application
@@ -137,7 +137,7 @@ LLM Model
 
 **نکتهٔ معماری:** SDK الزاماً خود Model نیست و لزوماً Provider هم نیست. SDK یک ابزار توسعه است. ممکن است SDK رسمی Provider، SDK عمومی چندProvider یا یک abstraction داخلی در Solution خودمان باشد.
 
-### 4.5 Semantic Kernel در این تصویر کجاست؟
+### ‏4.5 Semantic Kernel در این تصویر کجاست؟
 
 در معماری کلی، Semantic Kernel یک AI Integration SDK / orchestration layer درون برنامه است که می‌تواند ارتباط با AI Services و هماهنگی قابلیت‌های برنامه را ساختارمند کند. Semantic Kernel نه خود LLM است و نه Model Provider. جزئیات `Kernel`، `AI Services` و Pluginها در درس‌های بعدی بررسی می‌شوند؛ در این درس عمداً API خاصی از آن استفاده نمی‌کنیم.
 
@@ -173,30 +173,30 @@ sequenceDiagram
 
 ### توضیح مرحله‌ها
 
-1. **Input:** کاربر Prompt را در Client وارد می‌کند.
-2. **Application Request:** Client درخواست HTTPS را به Backend خودمان می‌فرستد. این درخواست باید فقط داده‌های لازم را داشته باشد.
-3. **Validation & Authorization:** Backend ورودی را اعتبارسنجی و مجوز کاربر را بررسی می‌کند. معتبر بودن Prompt به‌تنهایی به معنی مجاز بودن کاربر برای استفاده از یک منبع یا عملیات نیست.
-4. **Use Case:** Application Service سیاست‌های کسب‌وکار را اجرا می‌کند؛ مثلاً سقف طول ورودی یا انتخاب قابلیت مناسب.
-5. **Provider Request:** Adapter یا SDK پیام را به قرارداد Provider تبدیل و درخواست را ارسال می‌کند.
-6. **Inference:** Provider درخواست را به Model می‌رساند و خروجی را دریافت می‌کند.
-7. **Response Mapping:** Adapter پاسخ Provider را parse و به مدل داخلی برنامه تبدیل می‌کند.
-8. **Application Response:** Backend پاسخ را به Client می‌دهد. بهتر است قرارداد داخلی API ما مستقل از جزئیات Provider باقی بماند.
+1. ‏**Input:** کاربر Prompt را در Client وارد می‌کند.
+2. ‏**Application Request:** Client درخواست HTTPS را به Backend خودمان می‌فرستد. این درخواست باید فقط داده‌های لازم را داشته باشد.
+3. ‏**Validation & Authorization:** Backend ورودی را اعتبارسنجی و مجوز کاربر را بررسی می‌کند. معتبر بودن Prompt به‌تنهایی به معنی مجاز بودن کاربر برای استفاده از یک منبع یا عملیات نیست.
+4. ‏**Use Case:** Application Service سیاست‌های کسب‌وکار را اجرا می‌کند؛ مثلاً سقف طول ورودی یا انتخاب قابلیت مناسب.
+5. ‏**Provider Request:** Adapter یا SDK پیام را به قرارداد Provider تبدیل و درخواست را ارسال می‌کند.
+6. ‏**Inference:** Provider درخواست را به Model می‌رساند و خروجی را دریافت می‌کند.
+7. ‏**Response Mapping:** Adapter پاسخ Provider را parse و به مدل داخلی برنامه تبدیل می‌کند.
+8. ‏**Application Response:** Backend پاسخ را به Client می‌دهد. بهتر است قرارداد داخلی API ما مستقل از جزئیات Provider باقی بماند.
 
 ### مرز اعتماد
 
-Client را قابل اعتماد فرض نکن. API Key مربوط به Provider باید فقط در سمت Server نگهداری شود. پاسخ Model نیز ورودی قابل اعتماد برای اجرای عملیات حساس نیست؛ خروجی باید بر اساس نیاز Use Case بررسی و در صورت لزوم validate شود.
+‏Client را قابل اعتماد فرض نکن. API Key مربوط به Provider باید فقط در سمت Server نگهداری شود. پاسخ Model نیز ورودی قابل اعتماد برای اجرای عملیات حساس نیست؛ خروجی باید بر اساس نیاز Use Case بررسی و در صورت لزوم validate شود.
 
-## 6. Stateless و Stateful Applications
+## 6. ‏Stateless و Stateful Applications
 
 این دو واژه را در دو سطح جدا بررسی کن؛ مخلوط کردن آن‌ها باعث خطای معماری می‌شود.
 
-### 6.1 Stateless در سطح HTTP
+### ‏6.1 Stateless در سطح HTTP
 
 در یک طراحی Stateless، هر HTTP request باید برای پردازش مستقل از حافظهٔ محلی Request قبلی کافی باشد؛ یا اطلاعات لازم را از شناسه و Storage معتبر بازیابی کند. Server نباید فرض کند درخواست بعدی حتماً به همان Instance برسد.
 
-Stateless بودن HTTP به این معنی نیست که برنامه هیچ Database یا Stateای ندارد؛ یعنی State به‌شکل ضمنی و فقط در حافظهٔ یک Process نگهداری نمی‌شود.
+‏Stateless بودن HTTP به این معنی نیست که برنامه هیچ Database یا Stateای ندارد؛ یعنی State به‌شکل ضمنی و فقط در حافظهٔ یک Process نگهداری نمی‌شود.
 
-### 6.2 Stateful در سطح Conversation
+### ‏6.2 Stateful در سطح Conversation
 
 یک Conversation معمولاً از چند Message تشکیل می‌شود. اگر پاسخ جدید باید از پیام‌های قبلی اطلاع داشته باشد، برنامه باید Context موردنیاز را نگهداری و در درخواست بعدی دوباره ارسال کند یا از قابلیت مدیریت State در Provider استفاده کند.
 
@@ -227,7 +227,7 @@ flowchart TD
 
 **قاعدهٔ پیشنهادی:** برای سامانهٔ واقعی، مالکیت Conversation را به User/Tenant متصل کن، دسترسی به هر Conversation را در Server کنترل کن و فقط Context لازم را به Model بفرست. نگهداری History نامحدود معمولاً هزینه و ریسک حریم خصوصی را افزایش می‌دهد.
 
-## 7. Client-Server Interaction در ASP.NET Core
+## 7. ‏Client-Server Interaction در ASP.NET Core
 
 معماری پیشنهادی برای Backend مبتنی بر ASP.NET Core:
 
@@ -248,10 +248,10 @@ src/
 
 ### قرارداد داخلی برنامه
 
-- Client فقط با `/api/chat` خودمان صحبت می‌کند.
-- Backend قرارداد داخلی مثل `ChatRequest` و `ChatResponse` را تعریف می‌کند.
-- Application به abstraction داخلی مانند `IChatGateway` وابسته می‌شود.
-- Infrastructure مسئول ترجمهٔ abstraction به قرارداد Provider است.
+- ‏Client فقط با `/api/chat` خودمان صحبت می‌کند.
+- ‏Backend قرارداد داخلی مثل `ChatRequest` و `ChatResponse` را تعریف می‌کند.
+- ‏Application به abstraction داخلی مانند `IChatGateway` وابسته می‌شود.
+- ‏Infrastructure مسئول ترجمهٔ abstraction به قرارداد Provider است.
 - تعویض Provider در حالت ایده‌آل به تغییر محدود در Infrastructure و Configuration منجر می‌شود؛ اما تفاوت قابلیت‌ها ممکن است به تغییرات بیشتری نیاز داشته باشد.
 
 ## 8. مثال C# برای ASP.NET Core 10
@@ -284,7 +284,7 @@ export AiProvider__Model="your-model-id"
 
 از قرار دادن Secret واقعی در Source Control، `appsettings.json` commit شده یا کد Client خودداری کن. برای Production از Secret Store مناسب محیط Deployment استفاده کن.
 
-### 8.4 Program.cs
+### ‏8.4 Program.cs
 
 ```csharp
 using System.Net.Http.Headers;
@@ -329,7 +329,7 @@ app.MapControllers();
 app.Run();
 ```
 
-### 8.5 AiProviderOptions.cs و قرارداد داخلی
+### ‏8.5 AiProviderOptions.cs و قرارداد داخلی
 
 ```csharp
 namespace LlmArchitectureDemo;
@@ -358,7 +358,7 @@ public sealed class ChatRequest
 public sealed record ChatResponse(string Answer);
 ```
 
-### 8.6 OpenAiCompatibleChatGateway.cs
+### ‏8.6 OpenAiCompatibleChatGateway.cs
 
 ```csharp
 using System.Net;
@@ -446,7 +446,7 @@ internal sealed class ProviderResponseMessage
 }
 ```
 
-### 8.7 ChatController.cs
+### ‏8.7 ChatController.cs
 
 ```csharp
 using Microsoft.AspNetCore.Mvc;
@@ -537,15 +537,15 @@ Content-Type: application/json
 
 فرض کن یک سامانهٔ پشتیبانی مشتری داری. کاربر در پنل Web پیام می‌فرستد.
 
-1. Client درخواست را به `POST /api/chat` می‌فرستد.
-2. ASP.NET Core هویت کاربر را از Authentication middleware می‌گیرد.
-3. Application Service بررسی می‌کند کاربر به Conversation مربوط دسترسی دارد.
+1. ‏Client درخواست را به `POST /api/chat` می‌فرستد.
+2. ‏ASP.NET Core هویت کاربر را از Authentication middleware می‌گیرد.
+3. ‏Application Service بررسی می‌کند کاربر به Conversation مربوط دسترسی دارد.
 4. تاریخچهٔ مجاز Conversation از Database خوانده می‌شود.
 5. فقط پیام‌ها و داده‌هایی که برای این Use Case لازم‌اند انتخاب می‌شوند.
-6. AI Adapter درخواست Provider را می‌سازد و ارسال می‌کند.
+6. ‏AI Adapter درخواست Provider را می‌سازد و ارسال می‌کند.
 7. پاسخ Provider به یک Response داخلی تبدیل می‌شود.
 8. پیام کاربر و پاسخ Assistant در Storage ثبت می‌شوند.
-9. Backend پاسخ را به Client بازمی‌گرداند.
+9. ‏Backend پاسخ را به Client بازمی‌گرداند.
 
 در چنین سامانه‌ای، Provider API Key هرگز به Browser فرستاده نمی‌شود. همچنین نباید صرفاً با دریافت `conversationId` از Client، فرض کرد کاربر مالک آن Conversation است؛ مالکیت باید در Backend بررسی شود.
 
@@ -562,18 +562,18 @@ Content-Type: application/json
 9. **برگرداندن Error خام Provider به Client:** جزئیات داخلی، شناسه‌ها یا اطلاعات حساس ممکن است افشا شود؛ خطا را به قرارداد داخلی و امن تبدیل کن.
 10. **استفاده از In-memory State در چند Instance:** درخواست بعدی ممکن است به Instance دیگری برسد؛ State مهم باید در Storage مشترک نگهداری شود.
 
-## 11. Best Practices
+## 11. ‏Best Practices
 
-- Client را فقط به Backend خودت متصل کن؛ Provider credentials را Server-side نگه دار.
+- ‏Client را فقط به Backend خودت متصل کن؛ Provider credentials را Server-side نگه دار.
 - بین Application و Provider یک Interface/Adapter داخلی تعریف کن.
 - قرارداد داخلی API را از Request/Response اختصاصی Provider جدا نگه دار.
 - ورودی را از نظر طول، Encoding، نوع داده و سیاست‌های کسب‌وکار validate کن.
-- Authentication و Authorization را قبل از ارسال داده به Provider انجام بده.
+- ‏Authentication و Authorization را قبل از ارسال داده به Provider انجام بده.
 - برای درخواست خروجی `Timeout` و `CancellationToken` داشته باش.
 - از `IHttpClientFactory` یا Typed Client برای مدیریت ارتباط HTTP استفاده کن؛ از ساختن بی‌رویهٔ `HttpClient` خودداری کن.
-- `conversationId` را با User/Tenant مجاز bind و در هر درخواست مالکیت آن را بررسی کن.
-- Conversation History را محدود و قابل حذف طراحی کن.
-- Prompt و Response را به‌صورت پیش‌فرض کامل Log نکن؛ اطلاعات حساس را Redact کن.
+- ‏`conversationId` را با User/Tenant مجاز bind و در هر درخواست مالکیت آن را بررسی کن.
+- ‏Conversation History را محدود و قابل حذف طراحی کن.
+- ‏Prompt و Response را به‌صورت پیش‌فرض کامل Log نکن؛ اطلاعات حساس را Redact کن.
 - خطاهای Provider را به Error contract داخلی تبدیل کن و اطلاعات تشخیصی را فقط در Server log نگه دار.
 - برای تغییر Provider، علاوه بر API compatibility، تفاوت مدل‌ها، Token limits، Tool support، Streaming و کیفیت خروجی را ارزیابی کن.
 - برای عملیات حساس، پاسخ Model را مجوز اجرای عملیات تلقی نکن؛ Authorization باید در کد برنامه انجام شود.
@@ -582,19 +582,19 @@ Content-Type: application/json
 
 وضعیت همهٔ تمرین‌ها در آغاز: **Pending**.
 
-### Exercise 04-A — Architecture Diagram
+### ‏Exercise 04-A — Architecture Diagram
 
 برای یک Web Chat Application، نمودار معماری رسم کن که حداقل این اجزا را نشان دهد: Browser، ASP.NET Core API، Application Service، AI Adapter/SDK، Model Provider و LLM Model. مرز اعتماد و محل نگهداری API Key را نیز مشخص کن.
 
 **معیار پذیرش:** هر جزء مسئولیت روشن داشته باشد و هیچ Secret در Client قرار نگیرد.
 
-### Exercise 04-B — Prompt/Response Lifecycle
+### ‏Exercise 04-B — Prompt/Response Lifecycle
 
 برای یک درخواست Chat، Sequence Diagram رسم کن و مسیر موفق و مسیر خطای Provider را نمایش بده. مراحل Authentication، Validation، Provider call، Response mapping و HTTP response را فراموش نکن.
 
 **معیار پذیرش:** مسیر خطا به Client، جزئیات حساس Provider را افشا نکند.
 
-### Exercise 04-C — Stateless API, Stateful Conversation
+### ‏Exercise 04-C — Stateless API, Stateful Conversation
 
 یک طرح کوتاه (حدود 1 صفحه) ارائه کن که نشان دهد API چگونه Stateless باقی می‌ماند ولی Conversation History در Storage مشترک نگهداری می‌شود. روش کنترل مالکیت Conversation و محدودکردن History را توضیح بده.
 
@@ -622,27 +622,27 @@ Content-Type: application/json
 - معماری پایهٔ LLM Application را ترسیم کنی.
 - مرز بین Model، Provider، SDK و Backend را توضیح بدهی.
 - چرخهٔ Prompt/Response را شرح بدهی.
-- Stateless HTTP و Stateful Conversation را از هم تفکیک کنی.
+- ‏Stateless HTTP و Stateful Conversation را از هم تفکیک کنی.
 - جای API Key و نقاط اصلی اعتبارسنجی و Authorization را در نمودار مشخص کنی.
 
 این درس پس از مطالعه، انجام و بررسی تمرین‌های الزامی و ارزیابی Knowledge Check می‌تواند به وضعیت `Completed` برسد. تولید فایل به‌تنهایی به معنی تکمیل آموزشی نیست.
 
 ## 15. خلاصه
 
-- LLM Application معمولاً از طریق Provider API به Model دسترسی می‌گیرد.
-- AI SDK لایهٔ برنامه‌نویسی برای ساده‌سازی Integration است؛ نه خود Model و نه Provider.
-- ASP.NET Core Backend باید مرز امنیتی و قرارداد داخلی برنامه را کنترل کند.
-- Prompt/Response lifecycle شامل Client request، Validation، Application orchestration، Provider call، Response mapping و پاسخ به Client است.
-- Stateless بودن HTTP با Stateful بودن Conversation تناقضی ندارد؛ State می‌تواند در Storage مشترک نگهداری شود.
-- Provider-specific code را در Adapter/Infrastructure محصور کن و از افشای Secret و دادهٔ حساس جلوگیری کن.
+- ‏LLM Application معمولاً از طریق Provider API به Model دسترسی می‌گیرد.
+- ‏AI SDK لایهٔ برنامه‌نویسی برای ساده‌سازی Integration است؛ نه خود Model و نه Provider.
+- ‏ASP.NET Core Backend باید مرز امنیتی و قرارداد داخلی برنامه را کنترل کند.
+- ‏Prompt/Response lifecycle شامل Client request، Validation، Application orchestration، Provider call، Response mapping و پاسخ به Client است.
+- ‏Stateless بودن HTTP با Stateful بودن Conversation تناقضی ندارد؛ State می‌تواند در Storage مشترک نگهداری شود.
+- ‏Provider-specific code را در Adapter/Infrastructure محصور کن و از افشای Secret و دادهٔ حساس جلوگیری کن.
 
 ## 16. منابع رسمی
 
-1. Microsoft Learn — [HTTP requests with IHttpClientFactory in ASP.NET Core (.NET 10)](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/http-requests?view=aspnetcore-10.0)
-2. Microsoft Learn — [Use the IHttpClientFactory](https://learn.microsoft.com/en-us/dotnet/core/extensions/httpclient-factory)
-3. Microsoft Learn — [Introduction to Semantic Kernel](https://learn.microsoft.com/en-us/semantic-kernel/overview/)
-4. NuGet — [Microsoft.SemanticKernel 1.83.0](https://www.nuget.org/packages/Microsoft.SemanticKernel/1.83.0)
-5. Curriculum — `CURRICULUM.md`, Phase 0, Module 0.2, Day 04.
+1. ‏Microsoft Learn — [HTTP requests with IHttpClientFactory in ASP.NET Core (.NET 10)](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/http-requests?view=aspnetcore-10.0)
+2. ‏Microsoft Learn — [Use the IHttpClientFactory](https://learn.microsoft.com/en-us/dotnet/core/extensions/httpclient-factory)
+3. ‏Microsoft Learn — [Introduction to Semantic Kernel](https://learn.microsoft.com/en-us/semantic-kernel/overview/)
+4. ‏NuGet — [Microsoft.SemanticKernel 1.83.0](https://www.nuget.org/packages/Microsoft.SemanticKernel/1.83.0)
+5. ‏Curriculum — `CURRICULUM.md`, Phase 0, Module 0.2, Day 04.
 
 ---
 
